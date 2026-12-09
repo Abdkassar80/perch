@@ -1,0 +1,302 @@
+/* ---------------------------------------------------------------- B5.8 shortcuts */
+.deck-grid {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--gap);
+  min-height: 0;
+  min-width: 0;
+}
+.deck-grid .key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* icon, label and state are one group, centred in the tile on both axes */
+  justify-content: center;
+  gap: calc(16 * var(--u));
+  min-width: 0;
+  min-height: 0;
+  padding: calc(20 * var(--u));
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-tile);
+  background-color: transparent;
+  background-image: var(--card-sheen), var(--card-fill);
+  background-size: 100% 1px, 100% 100%;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat;
+  background-clip: padding-box, padding-box;
+  color: var(--text);
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 140ms var(--ease), opacity 160ms var(--ease);
+}
+.deck-grid .key:active { transform: scale(0.98); opacity: 0.9; }
+
+.deck-grid .key .k-ico {
+  width: calc(96 * var(--u));
+  height: calc(96 * var(--u));
+  flex: none;
+  border-radius: calc(28 * var(--u));
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--cat-wash), var(--cat-wash-end));
+  border: 1px solid var(--cat-border);
+  color: var(--cat, var(--accent-blue));
+}
+.deck-grid .key .k-ico.cat-media {
+  --cat: var(--accent-violet);
+  --cat-wash: var(--cat-media-wash);
+  --cat-wash-end: var(--cat-media-wash-end);
+  --cat-border: var(--cat-media-border);
+}
+.deck-grid .key .k-ico.cat-system {
+  --cat: var(--accent-blue);
+  --cat-wash: var(--cat-system-wash);
+  --cat-wash-end: var(--cat-system-wash-end);
+  --cat-border: var(--cat-system-border);
+}
+.deck-grid .key .k-ico.cat-apps {
+  --cat: var(--accent-green);
+  --cat-wash: var(--cat-apps-wash);
+  --cat-wash-end: var(--cat-apps-wash-end);
+  --cat-border: var(--cat-apps-border);
+}
+.deck-grid .key .k-ico.cat-power {
+  --cat: var(--accent-red);
+  --cat-wash: var(--cat-power-wash);
+  --cat-wash-end: var(--cat-power-wash-end);
+  --cat-border: var(--cat-power-border);
+}
+
+.deck-grid .key .k-icon { display: grid; place-items: center; font-size: 0; line-height: 1; }
+.deck-grid .key .k-icon svg,
+.deck-grid .key .k-icon .ico { width: calc(56 * var(--u)); height: calc(56 * var(--u)); stroke-width: 1.6; }
+.deck-grid .key .k-icon.k-icon-img img { width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(8 * var(--u)); }
+/* a per-shortcut icon size still grows in the same order: large, then max */
+.deck-grid .key.k-isz-l .k-icon svg { width: calc(64 * var(--u)); height: calc(64 * var(--u)); }
+.deck-grid .key.k-isz-max .k-icon svg { width: calc(80 * var(--u)); height: calc(80 * var(--u)); }
+
+.deck-grid .key .k-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  min-width: 0;
+  width: 100%;
+}
+.deck-grid .key .k-label {
+  font-size: var(--t-title);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.deck-grid .key .k-state {
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--secondary);
+}
+.deck-grid .key .k-state:empty { display: none; }
+
+.deck-grid .key .k-dot {
+  position: absolute;
+  inset-block-start: calc(16 * var(--u));
+  inset-inline-end: calc(16 * var(--u));
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--accent-green);
+  display: none;
+}
+.deck-grid .key.toggle.on .k-dot { display: block; }
+/* the state dot is .k-dot, signal colour, only while the toggle is on: style.css's grey ::before dot must never show */
+.deck-grid .key.toggle::before { content: none; }
+
+/* a key filled with an uploaded picture */
+.deck-grid .key .k-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.deck-grid .key .k-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--grad-media-shade);
+}
+.deck-grid .key.k-cover { justify-content: flex-end; }
+.deck-grid .key.k-cover .k-ico { display: none; }
+.deck-grid .key.k-cover .k-label { color: var(--on-accent); }
+.deck-grid .key.k-nolabel .k-text { display: none; }
+
+/* the volume tile of the old system keeps its slider legible */
+.w-volume .vb { height: calc(14 * var(--u)); border-radius: var(--r-pill); background: var(--track); overflow: visible; }
+.w-volume .vb i { border-radius: var(--r-pill); background: var(--grad-cpu); }
+.w-volume .vb-v { font-size: var(--t-value); font-weight: 300; min-width: 2.4em; }
+
+/* controls deck overrides */
+.control-deck { padding: var(--card-pad); gap: calc(12 * var(--u)); }
+.control-deck .deck-list { gap: calc(12 * var(--u)); }
+.control-deck .deck-channel { padding: calc(14 * var(--u)); gap: calc(10 * var(--u)); border-radius: var(--r-inner); }
+.control-deck .deck-channel-name { font-size: var(--t-small); }
+.control-deck .deck-value { font-size: var(--t-body); }
+.control-deck .deck-button,
+.control-deck .deck-hold {
+  min-height: calc(64 * var(--u));
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  border-radius: var(--r-inner);
+  font-size: var(--t-small);
+}
+.control-deck .deck-actions { gap: calc(12 * var(--u)); grid-template-columns: repeat(auto-fit, minmax(calc(150 * var(--u)), 1fr)); }
+.control-deck .deck-actions > .deck-button,
+.control-deck .deck-task > .deck-button:first-child { min-height: calc(96 * var(--u)); gap: calc(8 * var(--u)); }
+.control-deck .deck-actions small,
+.control-deck .deck-caption,
+.control-deck .deck-empty,
+.control-deck .deck-trackpad-hint,
+.control-deck .radio-name,
+.control-deck .sq-label,
+.control-deck .sq-artist,
+.control-deck .sq-head { font-size: var(--t-caption); }
+.control-deck .deck-track { font-size: var(--t-title); }
+.control-deck .sq-name { font-size: var(--t-small); }
+.control-deck .deck-meter { height: calc(8 * var(--u)); border-radius: var(--r-pill); }
+.control-deck .deck-mute { width: calc(56 * var(--u)); min-width: calc(56 * var(--u)); min-height: calc(56 * var(--u)); }
+.control-deck .deck-mute svg { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+
+/* controls: one calm family with the rest of the app */
+.deck-grid { gap: calc(16 * var(--u)); }
+.deck-grid .key { background-image: none; background-color: var(--raised); gap: calc(20 * var(--u)); border-radius: calc(28 * var(--u)); }
+.deck-grid .key .k-ico { width: calc(120 * var(--u)); height: calc(120 * var(--u)); border-radius: calc(36 * var(--u)); background: color-mix(in srgb, var(--cat, var(--accent-blue)) 14%, transparent); border-color: color-mix(in srgb, var(--cat, var(--accent-blue)) 32%, transparent); }
+.deck-grid .key .k-icon svg, .deck-grid .key .k-icon .ico { width: calc(60 * var(--u)); height: calc(60 * var(--u)); }
+.deck-grid .key .k-label { font-size: calc(30 * var(--u)); }
+.deck-grid .key .k-state { font-size: calc(22 * var(--u)); }
+.deck-grid .key.toggle.on { border-color: var(--accent-blue); }
+.deck-grid .key:active { background-color: var(--track); }
+
+/* ---------------------------------------------------------------- CONTROLS v3: bigger icons, aligned labels, clear on-state */
+.deck-grid .key { justify-content: flex-start; gap: calc(18 * var(--u)); padding: calc(26 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u)); background-image: none; background-color: var(--card, var(--raised)); }
+.deck-grid .key .k-ico { width: calc(128 * var(--u)); height: calc(128 * var(--u)); border-radius: calc(36 * var(--u)); margin-block-start: auto; background: var(--cat-wash); }
+.deck-grid .key .k-icon svg, .deck-grid .key .k-icon .ico { width: calc(70 * var(--u)); height: calc(70 * var(--u)); stroke-width: 1.7; }
+.deck-grid .key .k-text { margin-block-end: auto; min-block-size: calc(76 * var(--u)); justify-content: flex-start; }
+.deck-grid .key .k-label { font-size: calc(30 * var(--u)); font-weight: 600; }
+.deck-grid .key .k-state { font-size: calc(22 * var(--u)); font-weight: 500; }
+.deck-grid .key:active { transform: scale(0.97); border-color: var(--cat-border, var(--hairline)); }
+.deck-grid .key.toggle.on { border-color: var(--accent-green); }
+.deck-grid .key.toggle.on .k-state { color: var(--accent-green); }
+.deck-grid .key .k-dot { inset-block-start: calc(18 * var(--u)); inset-inline-end: calc(18 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+
+/* ---------------------------------------------------------------- CONTROLS v4: one accent, category caption, two-tap power, run feedback */
+.deck-grid .key .k-cat { position: absolute; inset-block-start: calc(16 * var(--u)); inset-inline-start: calc(20 * var(--u)); font-size: calc(21 * var(--u)); font-weight: 500; color: var(--tertiary); }
+.deck-grid .key .k-ico.cat-media, .deck-grid .key .k-ico.cat-system {
+  --cat: var(--accent-blue);
+  --cat-wash: color-mix(in srgb, var(--accent-blue) 16%, transparent);
+  --cat-border: color-mix(in srgb, var(--accent-blue) 34%, transparent);
+}
+.deck-grid .key .k-ico.cat-apps {
+  --cat: var(--accent-green);
+  --cat-wash: color-mix(in srgb, var(--accent-green) 16%, transparent);
+  --cat-border: color-mix(in srgb, var(--accent-green) 34%, transparent);
+}
+.deck-grid .key .k-ico.cat-power {
+  --cat: var(--accent-red);
+  --cat-wash: color-mix(in srgb, var(--accent-red) 16%, transparent);
+  --cat-border: color-mix(in srgb, var(--accent-red) 34%, transparent);
+}
+.deck-grid .key.armed { border-color: var(--accent-red); }
+.deck-grid .key.armed .k-label { color: var(--accent-red); }
+.deck-grid .key.armed .k-ico { background: var(--accent-red); color: #fff; }
+.deck-grid .key .k-ico { transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.deck-grid .key.busy { opacity: 1; }
+.deck-grid .key.busy .k-ico { background: var(--cat); color: var(--on-accent, #fff); }
+.deck-grid .key.ok { border-color: var(--accent-green); }
+.deck-grid .key.err { border-color: var(--accent-red); }
+.deck-grid .key.ok::after, .deck-grid .key.err::after { content: none; }
+
+/* ---------------------------------------------------------------- CONTROLS v5: sections by category, horizontal keys */
+.deck-groups { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: calc(14 * var(--u)); }
+.deck-group { display: flex; flex-direction: column; flex-basis: 0; min-height: 0; gap: calc(10 * var(--u)); }
+.deck-group-h { display: flex; align-items: center; gap: calc(14 * var(--u)); flex: none; padding-inline: calc(6 * var(--u)); font-size: calc(26 * var(--u)); font-weight: 600; color: var(--text); }
+.deck-group-h i { flex: 1; height: 1px; background: var(--hairline); }
+.deck-group-h b { font-size: calc(22 * var(--u)); font-weight: 500; color: var(--tertiary); }
+.deck-group.cat-power .deck-group-h { color: var(--accent-red); }
+.deck-group .deck-grid { flex: 1 1 0; gap: calc(12 * var(--u)); }
+.deck-groups .deck-grid .key { flex-direction: row; justify-content: flex-start; align-items: center; gap: calc(20 * var(--u)); padding: 0 calc(22 * var(--u)); text-align: start; }
+.deck-groups .deck-grid .key .k-cat { display: none; }
+.deck-groups .deck-grid .key .k-ico { width: calc(88 * var(--u)); height: calc(88 * var(--u)); border-radius: calc(26 * var(--u)); margin: 0; }
+.deck-groups .deck-grid .key .k-icon svg, .deck-groups .deck-grid .key .k-icon .ico { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.deck-groups .deck-grid .key .k-text { margin: 0; min-block-size: 0; align-items: flex-start; flex: 1; width: auto; gap: calc(2 * var(--u)); }
+.deck-groups .deck-grid .key .k-label { font-size: calc(30 * var(--u)); text-align: start; }
+.deck-groups .deck-grid .key .k-dot { inset-block-start: calc(14 * var(--u)); inset-inline-end: calc(14 * var(--u)); }
+.deck-group.cat-power .deck-grid .key { border-color: color-mix(in srgb, var(--accent-red) 28%, var(--hairline)); }
+
+/* ---------------------------------------------------------------- CONTROLS v6: quick-settings panel, one accent */
+.qs { --qs-thumb: calc(40 * var(--u)); display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: calc(22 * var(--u)); }
+.qs-tiles { flex: 1 1 auto; gap: calc(14 * var(--u)); }
+.qs-tiles .key {
+  flex-direction: row; justify-content: flex-start; align-items: center; gap: calc(18 * var(--u));
+  padding: 0 calc(24 * var(--u)); text-align: start;
+  background: var(--raised); border: 1px solid var(--hairline); border-radius: calc(26 * var(--u));
+}
+.qs-tiles .key .k-cat { display: none; }
+.qs-tiles .key .k-ico { width: auto; height: auto; margin: 0; background: none; border: 0; border-radius: 0; color: var(--text); }
+.qs-tiles .key .k-icon svg, .qs-tiles .key .k-icon .ico { width: calc(46 * var(--u)); height: calc(46 * var(--u)); stroke-width: 1.7; }
+.qs-tiles .key .k-text { margin: 0; min-block-size: 0; flex: 1; width: auto; align-items: flex-start; gap: calc(2 * var(--u)); }
+.qs-tiles .key .k-label { font-size: calc(28 * var(--u)); font-weight: 500; text-align: start; }
+.qs-tiles .key .k-state { font-size: calc(21 * var(--u)); color: var(--secondary); }
+.qs-tiles .key .k-dot { display: none; }
+/* on = accent fill, nothing else changes colour */
+.qs-tiles .key.toggle.on { background: var(--accent-blue); border-color: var(--accent-blue); }
+.qs-tiles .key.toggle.on .k-ico, .qs-tiles .key.toggle.on .k-label, .qs-tiles .key.toggle.on .k-state { color: var(--on-accent, #0b0b0b); }
+.qs-tiles .key:active { background: color-mix(in srgb, var(--accent-blue) 22%, var(--raised)); transform: scale(0.98); }
+.qs-tiles .key.ok { border-color: var(--accent-blue); }
+.qs-tiles .key.armed { background: color-mix(in srgb, var(--accent-red) 18%, var(--raised)); border-color: var(--accent-red); }
+.qs-tiles .key.armed .k-ico { background: none; color: var(--accent-red); }
+.qs-tiles .key.busy .k-ico { background: none; color: var(--accent-blue); }
+
+.qs-sliders { display: flex; flex-direction: column; gap: calc(20 * var(--u)); flex: none; padding: calc(24 * var(--u)) calc(8 * var(--u)) 0; border-block-start: 1px solid var(--hairline); }
+.qs-row { display: flex; align-items: center; gap: calc(24 * var(--u)); }
+.qs-row[hidden] { display: none; }
+.qs-row.is-off { opacity: .4; pointer-events: none; }
+.qs-ico { flex: none; width: calc(64 * var(--u)); height: calc(64 * var(--u)); display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.qs-ico svg { width: calc(40 * var(--u)); height: calc(40 * var(--u)); stroke-width: 1.7; }
+.qs-track { position: relative; flex: 1; height: calc(12 * var(--u)); border-radius: 999px; background: var(--track); touch-action: none; cursor: pointer; }
+.qs-track::before { content: ''; position: absolute; inset-block: calc(-24 * var(--u)); inset-inline: 0; } /* a taller touch area than the line */
+.qs-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: var(--accent-blue); }
+.qs-thumb { position: absolute; top: 50%; translate: 0 -50%; width: var(--qs-thumb); height: var(--qs-thumb); border-radius: 50%; background: var(--accent-blue); box-shadow: 0 0 0 calc(6 * var(--u)) color-mix(in srgb, var(--accent-blue) 28%, transparent); }
+.qs-num { flex: none; min-inline-size: calc(84 * var(--u)); text-align: end; font-size: calc(26 * var(--u)); color: var(--secondary); font-variant-numeric: tabular-nums; }
+.qs-foot { display: flex; align-items: center; justify-content: space-between; flex: none; padding: calc(18 * var(--u)) calc(10 * var(--u)) 0; font-size: calc(24 * var(--u)); color: var(--secondary); }
+.qs-bat { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); }
+.qs-bat svg { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+.qs-tiles { flex: 0 0 auto; grid-auto-rows: calc(176 * var(--u)); }
+.qs-sliders { margin-block-start: auto; }
+.qs > .qs-tiles { height: auto; min-height: 0; align-content: start; }
+.qs > .qs-tiles { flex: 1 1 0; grid-auto-rows: minmax(0, 1fr); max-height: calc(760 * var(--u)); }
+.qs-sliders { margin-block-start: 0; gap: calc(26 * var(--u)); }
+.qs-track { height: calc(16 * var(--u)); }
+.qs-row { min-height: calc(76 * var(--u)); }
+.qs > .qs-tiles { max-height: none; }
+
+/* ---------------------------------------------------------------- CONTROLS v7: filled layout, round icon chips, control panel */
+.qs { gap: calc(20 * var(--u)); }
+.qs > .qs-tiles { grid-auto-rows: minmax(calc(120 * var(--u)), 1fr); gap: calc(16 * var(--u)); }
+.qs-tiles .key { gap: calc(20 * var(--u)); padding: 0 calc(22 * var(--u)); border-radius: calc(30 * var(--u)); }
+.qs-tiles .key .k-ico { width: calc(76 * var(--u)); height: calc(76 * var(--u)); border-radius: 50%; background: var(--track); transition: background-color 160ms var(--ease); }
+.qs-tiles .key .k-icon svg, .qs-tiles .key .k-icon .ico { width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.qs-tiles .key .k-label { font-size: calc(27 * var(--u)); font-weight: 600; }
+.qs-tiles .key.toggle.on .k-ico { background: color-mix(in srgb, #000 16%, transparent); }
+.qs-tiles .key:active .k-ico { background: var(--accent-blue); color: var(--on-accent, #0b0b0b); }
+.qs-panel { flex: none; display: flex; flex-direction: column; gap: calc(26 * var(--u)); padding: calc(26 * var(--u)) calc(30 * var(--u)); border: 1px solid var(--hairline); border-radius: calc(30 * var(--u)); background: var(--raised); }
+.qs-panel .qs-sliders { margin: 0; padding: 0; border: 0; }
+.qs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(36 * var(--u)); padding-block-start: calc(24 * var(--u)); border-block-start: 1px solid var(--hairline); }
+.qs-stat { display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: calc(12 * var(--u)); }
+.qs-stat span { font-size: calc(22 * var(--u)); color: var(--secondary); }
+.qs-stat b { font-size: calc(34 * var(--u)); font-weight: 500; font-variant-numeric: tabular-nums; }
+.qs-bar { grid-column: 1 / -1; height: calc(8 * var(--u)); border-radius: 999px; background: var(--track); overflow: hidden; }
+.qs-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-blue); transition: inline-size 600ms var(--ease); }
+.qs-foot { padding-block-start: 0; }
+.qs-bar i { inline-size: 0; }

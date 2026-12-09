@@ -1,0 +1,310 @@
+/* ---------------------------------------------------------------- B5.1 stat */
+.w-stat { justify-content: flex-start; }
+
+.w-stat .metric-head {
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(12 * var(--u));
+}
+.w-stat .metric-head::before {
+  content: '';
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--kpi, var(--secondary));
+  flex: none;
+}
+
+.w-stat .stat-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: calc(8 * var(--u));
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+.w-stat .stat-top {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(4 * var(--u));
+  min-width: 0;
+  width: 100%;
+}
+.w-stat .metric-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: calc(6 * var(--u));
+  min-width: 0;
+  text-shadow: none;
+}
+.w-stat .st-val {
+  font-size: var(--t-value);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 300ms var(--ease);
+}
+.w-stat .metric-unit {
+  font-size: var(--t-body);
+  font-weight: 400;
+  color: var(--secondary);
+  margin-inline-start: 0;
+  white-space: nowrap;
+}
+.w-stat .t-sub {
+  flex: none;
+  max-width: 100%;
+  text-align: start;
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-shadow: none;
+}
+.w-stat .t-sub bdi { unicode-bidi: isolate; }
+.w-stat .stat-chart-wrap {
+  flex: 1 1 0;
+  min-height: 55%;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+.w-stat canvas.stat-chart {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+/* critical: the number only — never a tinted card */
+.w-stat.is-critical .st-val { color: var(--signal); }
+.w-stat.is-warn .st-val { color: var(--warning); }
+
+/* ---------------------------------------------------------------- B5.5 chart (System) */
+.w-chart { justify-content: flex-start; }
+
+.w-chart .s-label { display: flex; align-items: center; gap: calc(12 * var(--u)); }
+.w-chart .s-label::before {
+  content: '';
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--c, var(--text));
+  flex: none;
+}
+
+.w-chart .s-main {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--u));
+  flex: none;
+  min-width: 0;
+  margin-block-end: calc(12 * var(--u));
+}
+.w-chart .s-main b {
+  font-size: var(--t-value);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.w-chart .s-main small {
+  font-size: var(--t-title);
+  color: var(--secondary);
+}
+.w-chart .s-main .chips {
+  display: flex;
+  align-items: baseline;
+  gap: calc(12 * var(--u));
+  margin-inline-start: calc(8 * var(--u));
+  font-size: var(--t-small);
+  color: var(--secondary);
+  min-width: 0;
+  overflow: hidden;
+}
+.w-chart .s-main .chip {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-chart .s-main .chip:empty { display: none; }
+.w-chart .s-main .multi {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--u));
+  font-size: var(--t-small);
+  font-weight: 400;
+  white-space: nowrap;
+}
+/* the two network rates are a pair, 24u apart (the flex row above already adds 8u) */
+.w-chart .s-main .multi + .multi { margin-inline-start: calc(16 * var(--u)); }
+.w-chart .s-main .multi-mark {
+  font-size: var(--t-title);
+  font-weight: 400;
+  color: var(--secondary);
+  line-height: 1;
+}
+
+.w-chart canvas {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0; /* style.css pulls the plot 12px past the card's padding: it belongs inside it */
+  min-height: 0;
+}
+
+.w-chart .chart-missing {
+  flex: none;
+  font-size: var(--t-caption);
+  color: var(--warning);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- B5.6 meters */
+/* the memory card's title carries the same KPI dot as the CPU, GPU and network charts */
+.w-meters .s-label { display: flex; align-items: center; gap: calc(12 * var(--u)); }
+.w-meters .s-label::before {
+  content: '';
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--c, var(--ram));
+  flex: none;
+}
+.w-meters {
+  padding: var(--card-pad);
+  padding-block-end: calc(12 * var(--u));
+}
+.w-meters .s-head { margin-block-end: calc(8 * var(--u)); }
+.w-meters .meters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(8 * var(--u)) calc(16 * var(--u));
+  flex: 1 1 auto;
+  margin-block-start: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.w-meters .meter-item {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(4 * var(--u));
+  min-width: 0;
+  min-height: 0;
+}
+/* center an incomplete final row (1 or 2 items) across the 6 half-columns */
+.w-meters .meter-item:nth-child(3n + 1):last-child { grid-column: 3 / span 2; }
+.w-meters .meter-item:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
+.w-meters .meter-item:nth-child(3n + 2):last-child { grid-column: 4 / span 2; }
+.w-meters .meter-ring-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.w-meters .meter-ring {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+.w-meters .meter-ring svg .bg,
+.w-meters .meter-ring svg .fg {
+  stroke-width: calc(10 * var(--u)) !important;
+  stroke-linecap: round;
+}
+.w-meters .meter-pct {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: calc(2 * var(--u));
+  font-size: var(--t-num);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 300ms var(--ease);
+  z-index: 1;
+  pointer-events: none;
+}
+.w-meters .meter-pct-unit {
+  font-size: var(--t-caption);
+  font-weight: 400;
+  color: var(--secondary);
+  transition: color 300ms var(--ease);
+}
+.w-meters .meter-item.is-critical .meter-pct,
+.w-meters .meter-item.is-critical .meter-pct-unit { color: var(--signal); }
+.w-meters .meter-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(2 * var(--u));
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(80 * var(--u));
+  text-align: center;
+}
+.w-meters .meter-name {
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: 1.14;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.w-meters .meter-sub {
+  font-size: var(--t-caption);
+  line-height: 1.14;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* memory & disks as meter rows (no rings) */
+.w-meters .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: calc(20 * var(--u)) calc(48 * var(--u)); align-content: space-evenly; }
+.w-meters .meter-item, .w-meters .meter-item:nth-child(n) { grid-column: auto; align-items: stretch; justify-content: center; gap: calc(10 * var(--u)); }
+.w-meters .meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12 * var(--u)); min-width: 0; }
+.w-meters .meter-name { font-size: calc(26 * var(--u)); font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: start; min-width: 0; }
+.w-meters .meter-pct { position: static; display: flex; align-items: baseline; gap: calc(2 * var(--u)); font-size: calc(40 * var(--u)); font-weight: 300; color: var(--text); inset: auto; transform: none; flex: none; }
+.w-meters .meter-pct-unit { font-size: calc(20 * var(--u)); }
+.w-meters .meter-seg { block-size: calc(18 * var(--u)); }
+.w-meters .meter-sub { font-size: calc(20 * var(--u)); color: var(--tertiary); text-align: start; }

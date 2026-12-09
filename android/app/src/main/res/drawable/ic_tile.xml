@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick Settings tile: the perch symbol in one colour; the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.0952"
+        android:scaleY="0.0952"
+        android:translateX="-0.29"
+        android:translateY="-0.19">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M56,24h144a32,32 0,0 1,32 32v12a32,32 0,0 1,-32 32H56a32,32 0,0 1,-32 -32V56a32,32 0,0 1,32 -32zM210,62a16,16 0,1 0,-32 0a16,16 0,1 0,32 0zM56,116h24a32,32 0,0 1,32 32v52a32,32 0,0 1,-32 32h-24a32,32 0,0 1,-32 -32v-52a32,32 0,0 1,32 -32zM234,178a54,54 0,1 0,-108 0a54,54 0,1 0,108 0zM201,178a21,21 0,1 0,-42 0a21,21 0,1 0,42 0z" />
+    </group>
+</vector>

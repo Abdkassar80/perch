@@ -1,0 +1,218 @@
+/* ---------------------------------------------------------------- B5.7 processes */
+.w-processes { justify-content: flex-start; }
+
+/* the segmented control is 64u tall, so this header is 64u */
+.w-processes > .p-head {
+  height: calc(64 * var(--u));
+  justify-content: flex-start;
+}
+
+.w-processes .seg {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  flex: none;
+  height: calc(64 * var(--u));
+  padding: calc(4 * var(--u));
+  border-radius: var(--r-pill);
+  background: var(--track);
+  border: 1px solid var(--hairline);
+  margin-inline-start: calc(16 * var(--u));
+}
+.w-processes .seg button {
+  height: 100%;
+  min-width: calc(96 * var(--u));
+  padding-inline: calc(20 * var(--u));
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--secondary);
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+.w-processes .seg button.on {
+  background: var(--grad-rail-active);
+  color: var(--text);
+}
+
+.w-processes .p-grid {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0;
+  column-gap: calc(48 * var(--u)); /* the left column's values must not touch the right column's icons */
+  align-content: start; /* rows are 88u and the grid keeps its leftover space at the bottom, never in the rows */
+  min-height: 0;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.w-processes .proc {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  min-height: calc(88 * var(--u));
+  padding-inline: calc(10 * var(--u));
+  border: 0;
+  /* a straight hairline under every row: both columns match, and no stray line above the right one */
+  border-block-end: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 160ms var(--ease);
+}
+.w-processes .proc:hover,
+.w-processes .proc:focus-visible,
+.w-processes .proc:active {
+  background: var(--raised);
+}
+
+/* the initial chip is neutral: raised circle, secondary text — no rainbow */
+.w-processes .p-ico {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  flex: none;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  font-size: var(--t-small);
+  font-weight: 600;
+  overflow: hidden;
+}
+.w-processes .p-ico img { width: 70%; height: 70%; object-fit: contain; display: block; }
+
+.w-processes .p-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  min-width: 0;
+}
+.w-processes .p-title {
+  display: flex;
+  align-items: baseline;
+  gap: calc(8 * var(--u));
+  min-width: 0;
+}
+.w-processes .p-t {
+  font-size: var(--t-body);
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.w-processes .p-count,
+.w-processes .p-lock { flex: none; font-size: var(--t-caption); color: var(--tertiary); }
+.w-processes .p-count:empty, .w-processes .p-lock:empty { display: none; }
+
+.w-processes .p-bar {
+  height: calc(8 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: var(--track);
+  overflow: hidden;
+}
+.w-processes .p-bar i {
+  display: block;
+  height: 100%;
+  border-radius: calc(4 * var(--u));
+  background: var(--grad-cpu);
+  transition: width 500ms var(--ease);
+}
+.w-processes .p-grid.sort-mem .p-bar i {
+  background: var(--grad-ram);
+}
+.w-processes .p-bar.zero { visibility: hidden; }
+
+.w-processes .p-nums {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(2 * var(--u));
+  flex: none;
+  text-align: end;
+}
+.w-processes .p-nums b { font-size: var(--t-small); font-weight: 500; color: var(--text); white-space: nowrap; }
+.w-processes .p-nums small { font-size: var(--t-caption); color: var(--tertiary); white-space: nowrap; }
+
+/* process instance sheet (opened from the processes widget) */
+#pSheet {
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-scrim);
+}
+#pSheet .ps-head {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  width: calc(720 * var(--u));
+  max-width: 92vw;
+  padding: calc(20 * var(--u)) calc(24 * var(--u));
+  background-color: transparent;
+  background-image: var(--card-sheen), var(--sheet-bg);
+  background-size: 100% 1px, 100% 100%;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat;
+  background-clip: padding-box, padding-box;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+}
+#pSheet .p-ico {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  flex: none;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  font-size: var(--t-small);
+  font-weight: 600;
+  overflow: hidden;
+}
+#pSheet .ps-title { display: flex; flex-direction: column; gap: calc(4 * var(--u)); min-width: 0; flex: 1 1 auto; }
+#pSheet .ps-title b { font-size: var(--t-title); font-weight: 500; }
+#pSheet .ps-title small { font-size: var(--t-small); color: var(--secondary); }
+#pSheet .ps-btn {
+  height: calc(56 * var(--u));
+  padding-inline: calc(18 * var(--u));
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+#pSheet .ps-btn.danger { background: transparent; color: var(--signal); border-color: var(--signal); }
+#pSheet .ps-btn.armed { background: var(--signal); color: var(--canvas); border-color: transparent; }
+#pSheet .ps-list {
+  width: calc(720 * var(--u));
+  max-width: 92vw;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: calc(8 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+  background: var(--sheet-bg);
+  border: 1px solid var(--hairline);
+  border-block-start: 0;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+}
+#pSheet .pi {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  min-height: calc(56 * var(--u));
+  border-block-start: 1px solid var(--hairline);
+  font-size: var(--t-small);
+}
+#pSheet .pi:first-child { border-block-start: 0; }
+#pSheet .pid { color: var(--tertiary); font-size: var(--t-caption); flex: none; }
+#pSheet .lbl { flex: 1 1 auto; min-width: 0; }
+#pSheet .lbl b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pSheet .lbl small { color: var(--secondary); }
+#pSheet .num { text-align: end; color: var(--secondary); flex: none; }

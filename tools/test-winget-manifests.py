@@ -1,0 +1,20 @@
+"""Exercise release manifest generation without writing a real version."""
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+GENERATOR = pathlib.Path(__file__).resolve().parents[1] / 'packaging/winget/make-manifests.py'
+
+with tempfile.TemporaryDirectory() as tmp:
+    generator = pathlib.Path(shutil.copyfile(GENERATOR, pathlib.Path(tmp, GENERATOR.name)))
+    version = '0.0.1'
+    subprocess.run([sys.executable, str(generator), version, 'a' * 64], check=True)
+    directory = pathlib.Path(tmp, 'manifests/a/Abdkassar80/perch', version)
+    locale = (directory / 'Abdkassar80.perch.locale.en-US.yaml').read_text(encoding='utf-8')
+    installer = (directory / 'Abdkassar80.perch.installer.yaml').read_text(encoding='utf-8')
+    notes = f'ReleaseNotesUrl: https://github.com/Abdkassar80/perch/releases/tag/v{version}'
+    assert notes in locale.splitlines(), 'WinGet default locale must carry the release notes URL'
+    assert notes not in installer.splitlines(), 'WinGet installer has no release notes field'
+    print('PASS: WinGet release notes live in the default locale')

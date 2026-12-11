@@ -19,6 +19,18 @@
   --c-transparent-black: rgba(0, 0, 0, 0);
 
   /* ---- VOLCANIC PALETTE (Iceland reference): change the whole look here ---- */
+  --c-iris: #A18BFF;
+  --c-iris-deep: #6D4BE8;
+  --c-iris-ink: #0B0B0B;
+  --c-brand-cream: #F4F1EC;
+  --c-brand-ink: #1A1817;
+  --c-iris-28: rgba(161, 139, 255, 0.28);
+  --c-iris-25: rgba(161, 139, 255, 0.25);
+  --c-iris-22: rgba(161, 139, 255, 0.22);
+  --c-iris-18: rgba(161, 139, 255, 0.18);
+  --c-iris-16: rgba(161, 139, 255, 0.16);
+  --c-iris-12: rgba(161, 139, 255, 0.12);
+  --c-wash-iris: rgba(161, 139, 255, 0.42);
   --c-molten: #FF5900;
   --c-molten-hi: #FF7A1F;
   --c-ember: #FFB347;
@@ -178,7 +190,7 @@
   --c-dc-gold-45: rgba(240, 178, 50, 0.45);
 
   /* Light accent primitives */
-  --c-blue-light: #D94A00;
+  --c-blue-light: #6D4BE8;
   --c-violet-light: #B86A00;
   --c-orange-light: #A85200;
   --c-orange-end-light: #DC2626;
@@ -418,10 +430,10 @@
   /* ------------------------------------------------------------------------
      LAYER 2: SEMANTIC TOKENS
      ------------------------------------------------------------------------ */
-  --accent-blue: var(--c-molten);
+  --accent-blue: var(--c-iris);
   --accent-violet: var(--c-ember);
   --accent-orange: var(--c-ember);
-  --accent-orange-end: var(--c-molten-hi);
+  --accent-orange-end: var(--c-iris);
   --accent-cyan: var(--c-lime);
   --accent-green: var(--c-moss-hi);
   --accent-green-end: var(--c-moss);
@@ -429,7 +441,7 @@
   --accent-red-end: var(--c-lava-hi);
 
   --canvas: var(--c-magma-950);
-  --canvas-wash-1: var(--c-wash-molten);
+  --canvas-wash-1: var(--c-wash-iris);
   --canvas-wash-2: var(--c-wash-moss);
   --canvas-wash-3: var(--c-wash-ash);
 
@@ -455,7 +467,10 @@
   --text-tertiary: var(--c-bone-3);
   --secondary: var(--text-secondary);
   --tertiary: var(--text-tertiary);
-  --on-accent: var(--c-white);
+  --on-accent: var(--c-iris-ink);
+  --ob-hero-default: var(--c-iris-deep);
+  --ob-cream: var(--c-brand-cream);
+  --ob-ink: var(--c-brand-ink);
 
   --signal: var(--accent-red);
   --warning: var(--accent-orange);
@@ -474,7 +489,7 @@
   --kpi-net: var(--c-ash-lite);
   --kpi-net-from: var(--c-ash);
   --kpi-net-to: var(--c-ash-lite);
-  --kpi-up: var(--c-molten);
+  --kpi-up: var(--accent-blue);
   --kpi-temp: var(--accent-red);
   --kpi-disk: var(--c-slate-400);
 
@@ -499,12 +514,12 @@
 
   /* Navigation, sheets, overlays */
   --rail-fade: var(--c-rail-fade-volcanic);
-  --rail-active-from: var(--c-molten-28);
-  --rail-active-to: var(--c-ember-18);
-  --nav-active-from: var(--c-molten-25);
-  --nav-active-to: var(--c-ember-16);
-  --ov-active-from: var(--c-molten-22);
-  --ov-active-to: var(--c-ember-12);
+  --rail-active-from: var(--c-iris-28);
+  --rail-active-to: var(--c-iris-18);
+  --nav-active-from: var(--c-iris-25);
+  --nav-active-to: var(--c-iris-16);
+  --ov-active-from: var(--c-iris-22);
+  --ov-active-to: var(--c-iris-12);
   --play-from: var(--accent-blue);
   --play-to: var(--accent-violet);
   --play-border: var(--c-white-18);
@@ -1034,16 +1049,17 @@ html[data-theme="light"] body[data-theme] {
   --text: #1E1815;
   --text-secondary: #5E534B;
   --text-tertiary: #8A7D73;
-  --accent-blue: #E04E00;
+  --accent-blue: #6D4BE8;
+  --on-accent: var(--c-white);
   --accent-orange: #E04E00;
   --accent-cyan: #5E7A0F;
   --accent-green: #4D7C0F;
-  --kpi-cpu-from: #E04E00;
+  --kpi-cpu-from: #6D4BE8;
   --kpi-gpu-from: #B86A00;
   --kpi-ram-from: #4D7C0F;
   --kpi-net-from: #8A7D73;
-  --rail-active-from: rgba(224, 78, 0, 0.14);
-  --rail-active-to: rgba(224, 78, 0, 0.14);
+  --rail-active-from: rgba(109, 75, 232, 0.16);
+  --rail-active-to: rgba(109, 75, 232, 0.16);
 }
 
 /* one hue per metric: no red end-stop on the orange series (memory chart, thresholds keep their own red) */

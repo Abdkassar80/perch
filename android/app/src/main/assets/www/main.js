@@ -3269,9 +3269,9 @@ export async function setLanguageChoice(code) {
 let settingsTab = 'appearance';
 let settingsLangOpen = false;
 const SETTINGS_TABS = ['appearance', 'display', 'language', 'connection', 'pages', 'about'];
-const ACCENTS = { molten: null, ember: ['#FFB347', '#FF7A1F'], lava: ['#FF3B2F', '#FF6A4D'], moss: ['#9CCB1F', '#739912'], ash: ['#C9C4BD', '#808080'], sky: ['#5CB0FF', '#1F7FE0'], iris: ['#A18BFF', '#6D4BE8'], rose: ['#FF6FA8', '#D62F78'], mint: ['#4FE3B8', '#0E9F78'], gold: ['#FFD43B', '#B88600'] };
-const getCustomHex = () => { try { const v = localStorage.getItem('pb-accent-hex'); return /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#FF5900'; } catch (_) { return '#FF5900'; } };
-const getAccent = () => { try { return localStorage.getItem('pb-accent') || 'molten'; } catch (_) { return 'molten'; } };
+const ACCENTS = { molten: ['#FF5900', '#E04E00'], ember: ['#FFB347', '#FF7A1F'], lava: ['#FF3B2F', '#FF6A4D'], moss: ['#9CCB1F', '#739912'], ash: ['#C9C4BD', '#808080'], sky: ['#5CB0FF', '#1F7FE0'], iris: ['#A18BFF', '#6D4BE8'], rose: ['#FF6FA8', '#D62F78'], mint: ['#4FE3B8', '#0E9F78'], gold: ['#FFD43B', '#B88600'] };
+const getCustomHex = () => { try { const v = localStorage.getItem('pb-accent-hex'); return /^#[0-9a-f]{6}$/i.test(v || '') ? v : '#6D4BE8'; } catch (_) { return '#6D4BE8'; } };
+const getAccent = () => { try { return localStorage.getItem('pb-accent') || 'iris'; } catch (_) { return 'iris'; } };
 // contrast helpers: a chosen colour is nudged until it reads on the surface it sits on, and the text on a filled accent
 // switches between white and near-black
 const lumOf = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); };

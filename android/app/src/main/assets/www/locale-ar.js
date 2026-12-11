@@ -2489,7 +2489,27 @@ window.PerchLocaleData = Object.assign(window.PerchLocaleData || {}, {
       "GPU power": "طاقة المعالج الرسومي",
       "GPU clock": "تردد المعالج الرسومي",
       "CPU temp": "حرارة المعالج",
-      "CPU power": "طاقة المعالج"
+      "CPU power": "طاقة المعالج",
+      "Welcome to perch": "أهلاً بـ perch",
+      "Your old phone or tablet becomes a live panel next to your computer: system, AI limits, tasks and shortcuts.": "جوالك أو تابلتك القديم بيصير لوحة حيّة جنب الكمبيوتر: النظام، حدود الـ AI، المهام والاختصارات.",
+      "Get started": "يلّا نبلّش",
+      "Connect your computer": "وصّل الكمبيوتر",
+      "Plug in with a USB cable. Wi-Fi works later too.": "وصّله بكابل USB، والواي فاي بيشتغل بعدين كمان.",
+      "Start the perch agent on your computer.": "شغّل وكيل perch على الكمبيوتر.",
+      "Plug this device into it with a USB cable.": "وصّل هالجهاز فيه بكابل USB.",
+      "Turn on USB debugging in Developer options.": "فعّل تصحيح أخطاء USB من خيارات المطوّر.",
+      "Tap Allow when it asks to trust the computer.": "اكبس سماح لما يطلب منك الوثوق بالكمبيوتر.",
+      "Waiting for your computer…": "بانتظار الكمبيوتر…",
+      "Connected": "متصل",
+      "Skip for now": "تخطّى هلق",
+      "Continue": "كمّل",
+      "Back": "رجوع",
+      "Pick your colour": "اختار لونك",
+      "It tints buttons, charts and bars across the panel.": "بيلوّن الأزرار والرسوم والأشرطة بكل اللوحة.",
+      "You can change it any time in Settings.": "فيك تغيّره بأي وقت من الإعدادات.",
+      "You're all set": "جاهز!",
+      "Swipe between pages. Long-press a card to move it.": "اسحب بين الصفحات. اضغط مطوّل على أي بطاقة لتنقلها.",
+      "Open the panel": "افتح اللوحة"
     }
   }
 });

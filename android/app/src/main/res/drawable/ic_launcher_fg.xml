@@ -19,7 +19,7 @@
             android:fillColor="#F4F1EC"
             android:pathData="M56,116h24a32,32 0,0 1,32 32v52a32,32 0,0 1,-32 32h-24a32,32 0,0 1,-32 -32v-52a32,32 0,0 1,32 -32z" />
         <path
-            android:fillColor="#FF5900"
+            android:fillColor="#1A1817"
             android:fillType="evenOdd"
             android:pathData="M234,178a54,54 0,1 0,-108 0a54,54 0,1 0,108 0zM201,178a21,21 0,1 0,-42 0a21,21 0,1 0,42 0z" />
     </group>

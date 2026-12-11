@@ -22,21 +22,39 @@ function New-IconPng([int]$size) {
     $g.Clear([System.Drawing.Color]::Transparent)
     $s = $size / 256.0
 
-    # background
-    $g.FillPath((New-Brush '#0F1318'), (New-RoundRect 0 0 ($size - 1) ($size - 1) (56 * $s)))
-    # screen frame
-    $pen = New-Object System.Drawing.Pen ([System.Drawing.ColorTranslator]::FromHtml('#E8ECF1')), ([Math]::Max(1.5, 11 * $s))
-    $g.DrawPath($pen, (New-RoundRect (44 * $s) (62 * $s) (168 * $s) (116 * $s) (16 * $s)))
-    # bars
-    $g.FillRectangle((New-Brush '#2DD4BF'), 70 * $s, 136 * $s, 20 * $s, 24 * $s)
-    $g.FillRectangle((New-Brush '#76B900'), 100 * $s, 108 * $s, 20 * $s, 52 * $s)
-    $g.FillRectangle((New-Brush '#A78BFA'), 130 * $s, 124 * $s, 20 * $s, 36 * $s)
-    # clock dot
-    $g.FillEllipse((New-Brush '#F59E0B'), 164 * $s, 92 * $s, 28 * $s, 28 * $s)
-    # stand
-    $g.FillRectangle((New-Brush '#E8ECF1'), 118 * $s, 178 * $s, 20 * $s, 18 * $s)
-    $g.FillRectangle((New-Brush '#E8ECF1'), 88 * $s, 196 * $s, 80 * $s, 12 * $s)
+    # violet gradient background (#7B5CF0 -> #5A3BD6)
+    $bgRect = New-Object System.Drawing.RectangleF 0, 0, $size, $size
+    $bgBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush $bgRect, ([System.Drawing.ColorTranslator]::FromHtml('#7B5CF0')), ([System.Drawing.ColorTranslator]::FromHtml('#5A3BD6')), ([System.Drawing.Drawing2D.LinearGradientMode]::ForwardDiagonal)
+    $bgPath = New-RoundRect 0 0 ($size - 1) ($size - 1) (56 * $s)
+    $g.FillPath($bgBrush, $bgPath)
+    $bgPath.Dispose(); $bgBrush.Dispose()
 
+    # perch symbol scaled from viewBox 256 into the rounded square with safe padding
+    $sym = 0.78 * $s
+    $ox = ($size - 256 * $sym) / 2.0
+    $oy = ($size - 256 * $sym) / 2.0
+    $cream = New-Brush '#F4F1EC'
+    $ink = New-Brush '#1A1817'
+
+    # top bar with circular cutout
+    $top = New-RoundRect ($ox + 24 * $sym) ($oy + 24 * $sym) (208 * $sym) (76 * $sym) (32 * $sym)
+    $top.AddEllipse($ox + 178 * $sym, $oy + 46 * $sym, 32 * $sym, 32 * $sym)
+    $g.FillPath($cream, $top)
+    $top.Dispose()
+
+    # bottom-left tile
+    $tile = New-RoundRect ($ox + 24 * $sym) ($oy + 116 * $sym) (88 * $sym) (116 * $sym) (32 * $sym)
+    $g.FillPath($cream, $tile)
+    $tile.Dispose()
+
+    # bottom-right ink ring
+    $ring = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $ring.AddEllipse($ox + 126 * $sym, $oy + 124 * $sym, 108 * $sym, 108 * $sym)
+    $ring.AddEllipse($ox + 159 * $sym, $oy + 157 * $sym, 42 * $sym, 42 * $sym)
+    $g.FillPath($ink, $ring)
+    $ring.Dispose()
+
+    $cream.Dispose(); $ink.Dispose()
     $g.Dispose()
     $ms = New-Object System.IO.MemoryStream
     $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
